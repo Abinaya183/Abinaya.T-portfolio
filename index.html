@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abinaya T | Portfolio</title>
+<meta name="description" content="Portfolio of Your Name – Full-Stack Developer">
+<meta name="theme-color" content="#0b0f19">
+<style>
+  /* ============ EDIT YOUR COLORS HERE ============ */
+  :root{
+    --bg:#0b0f19;            /* page background */
+    --bg-alt:#0f1524;        /* alternate section background */
+    --card:#131a2a;
+    --text:#e6e9f2;
+    --muted:#9aa4bd;
+    --accent:#6c8cff;        /* main color */
+    --accent2:#a66cff;       /* gradient second color */
+    --border:#222c44; 
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --bg:#f5f7fd; --bg-alt:#eaeefb; --card:#ffffff;
+    --text:#151a2c; --muted:#5b647d;
+    --accent:#4361ee; --accent2:#7b3fe4; --border:#dde3f3;
+    --shadow:0 10px 30px rgba(67,97,238,.15);
+  }
+  /* ================================================= */
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;transition:background .3s,color .3s}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1050px;margin:0 auto;padding:0 20px}
+  section{padding:90px 0}
+  section.alt{background:var(--bg-alt)}
+  h2.title{font-size:2rem;margin-bottom:12px}
+  h2.title span,.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);margin-bottom:40px;max-width:600px}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  nav{display:flex;justify-content:space-between;align-items:center;height:66px}
+  .logo{font-weight:800;font-size:1.3rem}
+  .logo b{color:var(--accent)}
+  .links{display:flex;gap:24px;align-items:center}
+  .links a{color:var(--muted);font-size:.95rem;transition:color .2s;position:relative}
+  .links a:not(.btn):hover{color:var(--text)}
+  .links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--accent);transition:width .25s}
+  .links a:not(.btn):hover::after{width:100%}
+  #theme{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:1rem}
+  #menu{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-block;padding:12px 26px;border-radius:12px;font-weight:600;border:1px solid var(--border);transition:transform .2s,box-shadow .2s;cursor:pointer;font-size:.95rem;color:var(--text);background:transparent}
+  .btn:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:none}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;
+    background:
+      radial-gradient(circle at 15% 20%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 45%),
+      radial-gradient(circle at 85% 80%,color-mix(in srgb,var(--accent2) 22%,transparent),transparent 45%),
+      var(--bg)}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;animation:float 10s ease-in-out infinite;pointer-events:none}
+  .blob.b1{width:260px;height:260px;background:var(--accent);top:-60px;left:-60px}
+  .blob.b2{width:300px;height:300px;background:var(--accent2);bottom:-80px;right:-60px;animation-delay:-5s}
+  @keyframes float{50%{transform:translate(30px,30px) scale(1.1)}}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .hi{color:var(--accent);font-weight:700;letter-spacing:.5px;margin-bottom:8px}
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.1;margin-bottom:14px}
+  .typing{font-size:1.3rem;font-weight:600;min-height:2rem;margin-bottom:16px}
+  .typing::after{content:"|";margin-left:3px;color:var(--accent);animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.sub{color:var(--muted);max-width:520px;font-size:1.05rem;margin-bottom:28px}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+  /* Photo */
+  .photo-wrap{display:flex;justify-content:center}
+  .photo{position:relative;width:min(340px,80vw);aspect-ratio:1;border-radius:50%;padding:6px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 60px color-mix(in srgb,var(--accent) 45%,transparent);animation:pulse 4s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 90px color-mix(in srgb,var(--accent2) 55%,transparent)}}
+  .photo img,.photo .fallback{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card);border:6px solid var(--bg)}
+  .photo .fallback{display:none;align-items:center;justify-content:center;font-size:5rem;font-weight:800}
+
+  /* ---------- About ---------- */
+  .about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}
+  .stat b{display:block;font-size:1.6rem}
+  .stat small{color:var(--muted)}
+  .skill{margin-bottom:16px}
+  .skill div{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:6px}
+  .bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width 1.2s ease}
+
+  /* ---------- Projects ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:var(--shadow)}
+  .thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 35%,var(--card)),color-mix(in srgb,var(--accent2) 35%,var(--card)))}
+  .card .body{padding:22px}
+  .card h3{margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .tags small{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+  .card a.link{color:var(--accent);font-weight:600;font-size:.9rem}
+
+  /* ---------- Timeline ---------- */
+  .timeline{border-left:2px solid var(--border);padding-left:26px;display:grid;gap:26px}
+  .tl{position:relative}
+  .tl::before{content:"";position:absolute;left:-34px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg-alt)}
+  .tl small{color:var(--accent);font-weight:600}
+  .tl h4{margin:2px 0}
+  .tl p{color:var(--muted);font-size:.94rem}
+
+  /* ---------- Contact ---------- */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  form{display:grid;gap:14px}
+  input,textarea{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit}
+  input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+  textarea{min-height:140px;resize:vertical}
+  .info p{color:var(--muted);margin-bottom:12px}
+  .socials{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .socials a{border:1px solid var(--border);background:var(--card);padding:10px 18px;border-radius:12px;font-size:.92rem;transition:.2s}
+  .socials a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+  footer{text-align:center;padding:28px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border)}
+
+  #top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}
+  #top.show{opacity:1;pointer-events:auto}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  .map-circle{
+    width: 300px;
+    max-width: 100;
+    aspect-ratio: 1/1;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .map-circle iframe{
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .profile-pic{
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 50%;
+    border: 4px solid #c9b6e4;
+    display: block;
+    margin: 20px auto;
+    transform: rotate(25deg) scale(1.4);
+  }
+  @media(max-width:780px){
+    section{padding:64px 0}
+    .hero-grid,.about,.contact{grid-template-columns:1fr}
+    .photo-wrap{order:-1}
+    .hero{text-align:center}
+    .hero p.sub{margin-inline:auto}
+    .hero .actions{justify-content:center}
+    #menu{display:block}
+    .links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg);padding:22px;border-bottom:1px solid var(--border)}
+    .links.open{display:flex}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">AT<b>.</b></a>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" aria-label="Toggle theme">☀️</button>
+    </div>
+    <button id="menu" aria-label="Open menu">☰</button>
+  </nav>
+</header>
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="container hero-grid">
+      <div class="reveal">
+        <p class="hi">👋 Hello, I'm</p>
+        <h1><span class="grad">Abinaya</span></h1>
+        <div class="typing" id="typing"></div>
+        <p class="sub"> Turning ideas into interactive website and smart applications with creativity,technology and continuous learning.</p>
+        <div class="actions">
+          <a href="#projects" class="btn primary">View Projects</a>
+          <a href="d:\New folder\Abinaya T- resume.pdf" class="btn" download>Download CV</a>
+          <a href="#contact" class="btn">Contact Me</a>
+        </div>
+      </div>
+      <!-- <div class="photo-wrap reveal">
+        <div class="photo">
+          <img src="#" alt=".profile photo" class="profile-pic"onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="fallback grad">AT</div>
+        </div>
+      </div> -->
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt">
+    <div class="container reveal">
+      <h2 class="title">About <span>Me</span></h2>
+      <p class="lead">A quick look at who I am and what I do.</p>
+      <div class="about">
+        <div>
+          <p>I'm abinaya,a passionate and enthusiastic computer science student with a BCA background.iam passionate about technology,web developement,and learning new skills.I am quick learner and good communication and problem-solving skills.</p>
+          <p>Mention hackathons, internships or achievements here to stand out from other portfolios.</p>
+          <div class="stats">
+            <div class="stat"><b class="grad" data-count="1">0</b><small>Projects</small></div> 
+            <!-- <div class="stat"><b class="grad" data-count="3">0</b><small>Hackathons</small></div> -->
+            <div class="stat"><b class="grad" data-count="2">0</b><small>Years Learning</small></div>
+          </div>
+        </div>
+        <div id="skills">
+          <div class="skill"><div><span>HTML / CSS</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+          <div class="skill"><div><span>JavaScript</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+          <div class="skill"><div><span>PHP + MySQL</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+          <div class="skill"><div><span>Java</span><span>60%</span></div><div class="bar"><i data-w="75"></i></div></div>
+          <div class="skill"><div><span>python</span><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container reveal">
+      <h2 class="title">My <span>Projects</span></h2>
+      <p class="lead">Things I've built recently.</p>
+      <div class="grid">
+        <article class="card"> 
+          <div class="thumb">&#129518</div>
+          <div class="body">
+            <h3>python basic calculator</h3>
+            <p>Short description of what it does and the problem it solves.</p>
+            <div class="tags"><small>python</small></div>
+            <a class="link" href="https://github.com/Abinaya183/python-basiccalculator.git" target="_blank" rel="noopener">view on GitHub →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">&#9992;</div>
+          <div class="body">
+            <h3>Airline reservation system with Advanced Features</h3>
+          <p>Developed an Advanced Airline Reservation System designed to simplify flight booking and management.the system allows user to search flights,check availability,book tickets,manage passanger details,make reservations,and view booking history.it also includes admin functionaloities to manage flight schedules,fares,passenger records,and booking details.the project aims to provide a secure,user-friendly,and efficient flight booking experience.
+            </p>
+            <div class="tags"><small>Java</small><small>MySQL</small></div>
+            <a class="link" href="#" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">📡</div>
+          <div class="body">
+            <h3>fake product review monitoring and detection system</h3>
+            <p>This system checks product reviews from online shopping sites like Amazon,Flipkart and eBay and finds the fake ones.you can enter a review in a front form or upload many reviews in a CSV file.The system checks each review for signs of being fake,such as copied text,the same reviewer posting many reviews in one day,very short or over excited comments,and a star rating that doesn't match what the text says.<br>
+            each reviews gets a score from 0-100 and one of three results:genuine,suspicious or flagged as fake.The system also shows the reasons for the result,so you can see why a review was marked fake.<br>
+          all reviews are stored in a database.A dashboard shows charts,such as how many reviews are fake on each platform,and which products have the most fake reviews.This helps sellers and shoppers monitor products and trust the reviewsthey read. </p>
+            <div class="tags"><small>python</small><small>Flask(python)</small><small>SQLite</small><small>HTML</small><small>CSS</small></div>
+            <a class="link" href="#" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" class="alt">
+    <div class="container reveal">
+      <h2 class="title"12>My <span>Journey</span></h2>
+      <p class="lead">Education and experience.</p>
+      <div class="timeline">
+        <div class="tl"><small>2025 – Present</small><h4>MSC computer science</h4><p>Government Arts college,kumbakonam.</p></div>
+        <div class="tl"><small>2022-2025</small><h4>BCA</h4><p>AIMAN College Of Arts & Science For Women,Trichy-21</p></div>
+        <div class="tl"><small>2024</small><h4>EDUNET FOUNDATION</h4><p>Web technology</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container reveal">
+      <h2 class="title">Get in <span>Touch</span></h2>
+      <p class="lead">Have a project or opportunity? Send me a message.</p>
+      <div class="contact">
+        <!-- Replace YOUR_FORM_ID with your Formspree ID (formspree.io) -->
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="your email" required>
+          <textarea name="message" placeholder="Your message" required></textarea>
+          <button class="btn primary" type="submit" style="border:none">Send Message</button>
+        </form>
+        <div class="info">
+          <p>📧 abiarasu183@gmail.com</p>
+          <p>📍</p>
+          <div class="map-circle">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3916.259395495613!2d79.5135954!3d11.0191544!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a552f005ce9ad1d%3A0x44f31c9776ed8c24!2sAbi%20home!5e0!3m2!1sen!2sin!4v1797340862064!5m2!1sen!2sin" width="500" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">my location</iframe>
+          </div>
+          <div class="socials">
+            <a href="https://github.com/Abinaya183" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/abinaya-thirunavukkarasu-9a2256386/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://mail.google.com/mail?view=cm&fs=1&to=abiarasu183@gmail.com&su=Portfolio%20contact&body=Hi%2C%20I%20%saw%20your%20portfolio." target="_blank" rel="noopener">Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> abinaya. All rights reserved.</footer>
+<button id="top" aria-label="Back to top">↑</button>
+
+<script>
+  // Theme toggle (remembered)
+  const root = document.documentElement, themeBtn = document.getElementById('theme');
+  try{ const s = localStorage.getItem('theme'); if(s) root.dataset.theme = s; }catch(e){}
+  const sync = () => themeBtn.textContent = root.dataset.theme === 'light' ? '🌙' : '☀️';
+  sync();
+  themeBtn.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try{ localStorage.setItem('theme', root.dataset.theme); }catch(e){}
+    sync();
+  };
+
+  // Mobile menu
+  const links = document.getElementById('links');
+  document.getElementById('menu').onclick = () => links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a => a.onclick = () => links.classList.remove('open'));
+
+  // Typing effect
+  const words = ['Msc.Computer Science Student','Fresher'];
+  const el = document.getElementById('typing');
+  let w = 0, c = 0, del = false;
+  (function type(){
+    const word = words[w];
+    el.textContent = word.slice(0, c);
+    if(!del && c === word.length){ del = true; return setTimeout(type, 1400); }
+    if(del && c === 0){ del = false; w = (w + 1) % words.length; }
+    c += del ? -1 : 1;
+    setTimeout(type, del ? 45 : 90);
+  })();
+
+  // Reveal on scroll + skill bars + counters
+  const countUp = n => {
+    const t = +n.dataset.count; let v = 0;
+    const id = setInterval(() => { v++; n.textContent = v + '+'; if(v >= t) clearInterval(id); }, 90);
+  };
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    e.target.classList.add('show');
+    e.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w + '%');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    io.unobserve(e.target);
+  }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+
+  // Back to top
+  const toTopBtn = document.getElementById('top');
+  addEventListener('scroll', () => toTopBtn.classList.toggle('show', window.scrollY > 500));
+  toTopBtn.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
